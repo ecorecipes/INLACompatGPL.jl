@@ -1,0 +1,40 @@
+# INLACompatGPL's tests. Its Project.toml has no [sources]: INLACompatGPL_jll
+# comes from EcorecipesRegistry.
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  actions: write    # julia-actions/cache deletes its old caches
+  contents: read
+jobs:
+  test:
+    name: INLACompatGPL, ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    # The Windows DLL is built but has never run.
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel, ubuntu-24.04, ubuntu-24.04-arm, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v3
+      - name: Registries (General, EcorecipesRegistry)
+        run: julia --color=yes -e 'using Pkg; Pkg.Registry.add("General"); Pkg.Registry.add(url = "https://github.com/ecorecipes/EcorecipesRegistry.git")'
+      # The bit-for-bit checks against R-INLA's libraries and R
+      # (INLACOMPATGPL_PARITY=1) need the references of a local machine and
+      # are not run here; the core's CI runs its parity suite with this
+      # package.
+      - name: Test
+        run: julia --color=yes --project=. -e 'using Pkg; Pkg.test()'

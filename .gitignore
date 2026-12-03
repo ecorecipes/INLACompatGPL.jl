@@ -1,0 +1,7 @@
+# Build trees, products and scratch files of jll (build_local.sh writes
+# them under its BUILD_ROOT, by default $INLA_REFERENCE_DIR/build-gpl)
+/jll/build/
+/jll/products/
+/jll/scratch/
+# Package environments
+Manifest*.toml

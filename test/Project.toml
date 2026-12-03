@@ -1,0 +1,7 @@
+[deps]
+INLACompatGPL = "975ef66f-575c-4a15-9f75-b4dedba243b7"
+INLACompatGPL_jll = "dacdcc64-5fb9-5890-bdff-23c6c1767f50"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+INLACompatGPL = {path = ".."}
