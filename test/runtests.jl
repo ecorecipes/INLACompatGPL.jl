@@ -242,4 +242,7 @@ using Test
             @test ok
         end
     end
+
+    include("test_aqua.jl")
+    include("test_jet.jl")
 end

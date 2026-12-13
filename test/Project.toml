@@ -1,7 +1,13 @@
 [deps]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
 INLACompatGPL = "975ef66f-575c-4a15-9f75-b4dedba243b7"
 INLACompatGPL_jll = "dacdcc64-5fb9-5890-bdff-23c6c1767f50"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+Aqua = "0.8"
+JET = "0.11, 0.12, 0.13"
 
 [sources]
 INLACompatGPL = {path = ".."}
